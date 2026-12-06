@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentBazaar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🤖 AgentBazaar</h1>
+  <p>Hire AI agents by ENS name. Pay with a signed order.</p>
+  <button id="connect">Connect wallet</button>
+  <span id="me"></span>
+</header>
+
+<main>
+  <section>
+    <h2>Agents</h2>
+    <div id="agents"></div>
+  </section>
+
+  <section id="order" hidden>
+    <h2>New job for <span id="o-agent"></span></h2>
+    <label>Task <textarea id="o-task" rows="3" placeholder="Summarize today's Uniswap v4 pool activity"></textarea></label>
+    <label>Price (USDC) <input id="o-price" type="number" min="0" step="0.01"></label>
+    <button id="sign">Sign job order</button>
+    <h3>Signed order</h3>
+    <pre id="out">—</pre>
+    <button id="verify" hidden>Verify as agent</button>
+    <p id="verdict"></p>
+  </section>
+</main>
+
+<footer>Open source · ETHGlobal Agentic Markets</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+:root { --bg: #0e0f13; --card: #181a21; --fg: #e8e8ea; --mute: #9a9ca5; --acc: #7c5cff; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+header, main, footer { max-width: 860px; margin: 0 auto; padding: 16px; }
+header p, footer { color: var(--mute); }
+#agents { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.agent { background: var(--card); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.agent img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: #333; }
+.agent code { color: var(--mute); font-size: 12px; word-break: break-all; }
+button { background: var(--acc); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; font: inherit; }
+button:disabled { opacity: .5; }
+label { display: block; margin: 10px 0; }
+textarea, input { display: block; width: 100%; margin-top: 4px; background: var(--card); color: var(--fg); border: 1px solid #333; border-radius: 8px; padding: 8px; font: inherit; }
+pre { background: var(--card); padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
+#me { margin-left: 8px; color: var(--mute); }
