@@ -23,6 +23,8 @@ const TYPES = {
   ],
 };
 
+// ?demo forces a throwaway key even if a wallet is installed.
+const useWallet = window.ethereum && !location.search.includes("demo");
 let signer = null;
 let current = null;
 let signed = null;
@@ -62,7 +64,7 @@ function pick(i) {
 }
 
 async function connect() {
-  if (window.ethereum) {
+  if (useWallet) {
     signer = await new ethers.BrowserProvider(window.ethereum).getSigner();
   } else {
     // No wallet installed: use a throwaway key so the flow is still demoable.
@@ -70,7 +72,7 @@ async function connect() {
   }
   const addr = await signer.getAddress();
   const name = await mainnet.lookupAddress(addr).catch(() => null);
-  $("me").textContent = `${name ?? addr}${window.ethereum ? "" : " (demo key)"}`;
+  $("me").textContent = `${name ?? addr}${useWallet ? "" : " (demo key)"}`;
 }
 $("connect").onclick = connect;
 
