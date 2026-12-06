@@ -3,7 +3,7 @@ import { ethers } from "https://cdn.jsdelivr.net/npm/ethers@6.13.4/+esm";
 // Demo agents: any ENS name works; address + avatar resolve live from mainnet.
 const AGENTS = [
   { ens: "vitalik.eth", skill: "Research & protocol summaries", price: 5 },
-  { ens: "nick.eth", skill: "ENS name management", price: 2 },
+  { ens: "ens.eth", skill: "ENS name management", price: 2 },
   { ens: "uniswap.eth", skill: "Swap routing quotes", price: 1 },
   { ens: "brantly.eth", skill: "Sign-in-with-Ethereum audits", price: 3 },
 ];
